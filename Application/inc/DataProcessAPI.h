@@ -40,6 +40,21 @@ typedef struct{
 	float zoom_factor;//缩放因子/分辨率
 }DataUnitStruct;//数据单元是消息数据结构的基本单元
 
+
+static void little_endian_2_big_endian(uint8_t *p_data,uint8_t data_len);
+inline uint32_t generate_bit_mask(uint8_t start_bit, uint8_t len);
+void inline uin32_to_uint8(uint32_t* p_source_data, uint8_t* p_destination_data, uint8_t bytes);
+void inline uint8_to_uint32(uint8_t* sourceData, uint32_t* destinationData,uint8_t bytes);
+inline DATA_PART IsPart1or2(uint8_t start_bit,uint8_t len);
+inline void split_data_into_2part(uint8_t start_bit,uint8_t len,uint32_t *p_value ,uint32_t *p_part1,uint8_t* p_part1_len,uint32_t *p_part2,uint8_t* p_part2_len);
+inline void set_part1_data(uint8_t start_bit,uint8_t bits, uint32_t *p_value,uint32_t *p_target);
+inline void set_part2_data(uint8_t start_bit,uint8_t bits, uint32_t *p_value,uint32_t *p_target);
+inline void set_cross_data(uint8_t start_bit,uint8_t bits, uint32_t *p_value,uint32_t *p_target);
+static inline uint32_t get_part1_data(uint8_t start_bit,uint8_t bits, uint32_t *p_target);
+inline uint32_t get_part2_data(uint8_t start_bit,uint8_t bits, uint32_t *p_target);
+inline uint32_t get_cross_data(uint8_t start_bit,uint8_t bits, uint32_t *p_target);
+uint32_t get_vlaue_from_target(uint8_t start_bit,uint8_t bits,uint32_t *p_target);
+
 inline uint8_t get_value_bits(uint32_t value);
 inline void check_overflow(uint8_t start_bit,uint8_t len);
 void uint64_to_uint8(uint32_t *p_source_data , uint8_t* p_destination_data, uint8_t bytes);

@@ -8,10 +8,13 @@
 #ifndef __CAN_APP_H__
 #define __CAN_APP_H__
 
-#include "can.h"
-#include "gpio.h"
-#include "pin_map.h"
-#include "device.h"
+typedef  unsigned short uin8_t;
+typedef  unsigned short int uint16_t;
+typedef unsigned  int uint32_t;
+// #include "can.h"
+// #include "gpio.h"
+// #include "pin_map.h"
+// #include "device.h"
 
 #define POWER_CAN  CANA_BASE// CANA_BASE  
 #define VEHICLE_CAN   CANB_BASE//CANB_BASE
@@ -124,6 +127,11 @@ typedef struct{
 	uint32_t filter_mask;		//掩码
 }MailBox_t;
 
+typedef enum{
+	CAN_FRAME_EXT,
+	CAN_FRAME_STD,
+}CAN_MsgFrameType;
+
 extern uint32_t g_cana_newdata_flag;//CANA邮箱接收到新数据标志位 一位代表一个邮箱 高16位为发送邮箱 低16位为接收邮箱
 extern uint32_t g_canb_newdata_flag;//CANB邮箱接收到新数据标志位 一位代表一个邮箱 高16位为发送邮箱 低16位为接收邮箱
 
@@ -136,8 +144,8 @@ void config_can_gpio(void);
 void read_can_message(uint32_t can, uint32_t mailbox_sequnce, CAN_MsgFrameType frame, uint32_t msg_id, uint32_t *p_data);
 void send_can_message(uint32_t can, uint32_t mailbox_sequnce, const uint16_t length, uint32_t* p_data);
 
-extern __interrupt void canaISR(void);
-extern __interrupt void canbISR(void);
+// extern __interrupt void canaISR(void);
+// extern __interrupt void canbISR(void);
 void init_interrupt(void);
 void init_can(void);
 void changing_msg_oject(uint32_t base, uint32_t objID, uint32_t msgID, uint8_t msgLen);

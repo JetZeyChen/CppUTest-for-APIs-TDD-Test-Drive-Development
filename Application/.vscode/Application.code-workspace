@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		}
+	],
+	"settings": {
+		"files.associations": {
+			"can_app.h": "c",
+			"cstdint": "c"
+		}
+	}
+}

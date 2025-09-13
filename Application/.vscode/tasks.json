@@ -1,0 +1,13 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "cmake",
+			"label": "CMake: test",
+			"command": "test",
+			"preset": "__defaultTestPreset__",
+			"problemMatcher": [],
+			"detail": "CMake template test task"
+		}
+	]
+}

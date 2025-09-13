@@ -1,0 +1,3 @@
+C:/Users/10637/Desktop/Code_Repository/Application/out/build/GCC 15.2.0 x86_64-w64-mingw32/CMakeFiles/TDDCppUtest.dir
+C:/Users/10637/Desktop/Code_Repository/Application/out/build/GCC 15.2.0 x86_64-w64-mingw32/CMakeFiles/edit_cache.dir
+C:/Users/10637/Desktop/Code_Repository/Application/out/build/GCC 15.2.0 x86_64-w64-mingw32/CMakeFiles/rebuild_cache.dir

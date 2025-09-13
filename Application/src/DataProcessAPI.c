@@ -50,7 +50,7 @@ inline uint8_t get_value_bits(uint32_t value){
  * * @return 返回该位掩码 
  * * @note None
  * */
-static inline uint32_t generate_bit_mask(uint8_t start_bit, uint8_t len){
+inline uint32_t generate_bit_mask(uint8_t start_bit, uint8_t len){
     uint8_t i = 0;
     uint32_t mask = 0x1;
     for(i = 0;i < len - 1; i++){//generate the bits mask
@@ -69,7 +69,7 @@ static inline uint32_t generate_bit_mask(uint8_t start_bit, uint8_t len){
  * * @return void 
  * * @note None
  * */
-static void inline uin32_to_uint8(uint32_t* p_source_data, uint8_t* p_destination_data, uint8_t bytes){
+void inline uin32_to_uint8(uint32_t* p_source_data, uint8_t* p_destination_data, uint8_t bytes){
     uint32_t mask;
     uint32_t temp;
     uint8_t i;
@@ -91,7 +91,7 @@ static void inline uin32_to_uint8(uint32_t* p_source_data, uint8_t* p_destinatio
  * * @return void 
  * * @note None
  * */
-static void inline uint8_to_uint32(uint8_t* sourceData, uint32_t* destinationData,uint8_t bytes){
+void inline uint8_to_uint32(uint8_t* sourceData, uint32_t* destinationData,uint8_t bytes){
     uint32_t temp = 0;
     uint8_t i = 0;
     for(i = 0;i < bytes; i++){
@@ -164,7 +164,7 @@ inline void check_overflow(uint8_t start_bit,uint8_t len){
  * * @return 返回该数据是在PART1：第一个uint32，还是PART2：第二uint32，或是CROSS：跨越两个uint32 
  * * @note None
  * */
-static inline DATA_PART IsPart1or2(uint8_t start_bit,uint8_t len){
+inline DATA_PART IsPart1or2(uint8_t start_bit,uint8_t len){
     if(start_bit < 31)
         if(start_bit + len - 1 > 31)
             return CROSS;
@@ -186,7 +186,7 @@ static inline DATA_PART IsPart1or2(uint8_t start_bit,uint8_t len){
  * * @return void 
  * * @note None
  * */
-static inline void split_data_into_2part(uint8_t start_bit,uint8_t len,uint32_t *p_value ,uint32_t *p_part1,uint8_t* p_part1_len,uint32_t *p_part2,uint8_t* p_part2_len){
+inline void split_data_into_2part(uint8_t start_bit,uint8_t len,uint32_t *p_value ,uint32_t *p_part1,uint8_t* p_part1_len,uint32_t *p_part2,uint8_t* p_part2_len){
     uint32_t mask = 0;
     *p_part1_len = WORD_MSB - start_bit + 1;
     *p_part2_len = len - *p_part1_len;
@@ -207,7 +207,7 @@ static inline void split_data_into_2part(uint8_t start_bit,uint8_t len,uint32_t 
  * * @return void 
  * * @note None
  * */
-static inline void set_part1_data(uint8_t start_bit,uint8_t bits, uint32_t *p_value,uint32_t *p_target){
+inline void set_part1_data(uint8_t start_bit,uint8_t bits, uint32_t *p_value,uint32_t *p_target){
     uint32_t mask = 0;
     uint32_t temp = 0;
     mask = generate_bit_mask(start_bit, bits);
@@ -226,7 +226,7 @@ static inline void set_part1_data(uint8_t start_bit,uint8_t bits, uint32_t *p_va
  * * @return void 
  * * @note None
  * */
-static inline void set_part2_data(uint8_t start_bit,uint8_t bits, uint32_t *p_value,uint32_t *p_target){
+inline void set_part2_data(uint8_t start_bit,uint8_t bits, uint32_t *p_value,uint32_t *p_target){
     uint32_t temp;
     uint32_t mask = 0;
     p_target++;
@@ -247,7 +247,7 @@ static inline void set_part2_data(uint8_t start_bit,uint8_t bits, uint32_t *p_va
  * * @return void 
  * * @note 由于跨越两个uint32格式，但是两个uint32是逻辑与物理上是连续的
  * */
-static inline void set_cross_data(uint8_t start_bit,uint8_t bits, uint32_t *p_value,uint32_t *p_target){
+inline void set_cross_data(uint8_t start_bit,uint8_t bits, uint32_t *p_value,uint32_t *p_target){
     uint8_t Part1len = 0;
     uint8_t Part2len = 0;
     uint32_t Part1Value = 0,Part2Value = 0;
@@ -323,7 +323,7 @@ static inline uint32_t get_part1_data(uint8_t start_bit,uint8_t bits, uint32_t *
  * * @return 获取的数值
  * * @note None
  * */
-static inline uint32_t get_part2_data(uint8_t start_bit,uint8_t bits, uint32_t *p_target){
+inline uint32_t get_part2_data(uint8_t start_bit,uint8_t bits, uint32_t *p_target){
     uint32_t temp;
     uint32_t mask = 0;
     p_target++;
@@ -344,7 +344,7 @@ static inline uint32_t get_part2_data(uint8_t start_bit,uint8_t bits, uint32_t *
  * * @return void 
  * * @note 由于跨越两个uint32格式，但是两个uint32是逻辑与物理上是连续的
  * */
-static inline uint32_t get_cross_data(uint8_t start_bit,uint8_t bits, uint32_t *p_target){
+inline uint32_t get_cross_data(uint8_t start_bit,uint8_t bits, uint32_t *p_target){
     uint8_t part1_len = 0;
     uint8_t part2_len = 0;
     uint32_t part1_value = 0,part2_value = 0, temp = 0;
